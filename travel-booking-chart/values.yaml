@@ -1,0 +1,35 @@
+mysql:
+  image: mysql:8.0
+  storage: 5Gi
+  rootPassword: change-me
+  database: travel_booking_system
+
+backend:
+  image: your-dockerhub-username/travel-booking-backend:latest
+  replicas: 1
+  port: 8080
+  storage: 1Gi
+  imageStoragePath: /app/uploads
+
+frontend:
+  image: your-dockerhub-username/travel-booking-frontend:latest
+  replicas: 1
+  port: 80
+
+ingress:
+  enabled: true
+  host: travel-booking.local
+  tls: []
+
+autoscaling:
+  backend:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
+
+  frontend:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
